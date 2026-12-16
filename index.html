@@ -14,8 +14,8 @@
       extend: {
         colors: {
           // fg.primary follows --fg-rgb so it flips to white inside the photo hero
-          fg: { primary: 'rgb(var(--fg-rgb) / <alpha-value>)', warm: '#f54632', accent: '#c94a35', dim: '#8c7c78' },
-          base: '#f6f1ee',
+          fg: { primary: 'rgb(var(--fg-rgb) / <alpha-value>)', warm: '#e0533c', accent: '#b4513e', dim: '#7b7572' },
+          base: '#e7e4e1',
         },
         fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'Helvetica Neue', 'Arial', 'sans-serif'] },
       }
@@ -27,11 +27,11 @@
   body {
     -webkit-text-size-adjust: 100%;
     color-scheme: light;
-    --fg-rgb: 35 23 25;
-    --fg-primary: #231719;
-    --fg-warm: #f54632;
-    --fg-secondary: #5b4a47;
-    --bg-base: #f6f1ee;
+    --fg-rgb: 38 35 34;
+    --fg-primary: #262322;
+    --fg-warm: #e0533c;
+    --fg-secondary: #5c5754;
+    --bg-base: #e7e4e1;
     --pad: 20px;
     --font: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --pagew: 1920px;
@@ -49,7 +49,7 @@
   a, button { cursor: none !important; }
 
   /* the photo hero keeps light text: flip the foreground tokens inside it */
-  .on-photo { --fg-rgb: 255 248 244; --fg-primary: #fff8f4; --bg-base: #231719; color: var(--fg-primary); }
+  .on-photo { --fg-rgb: 245 242 240; --fg-primary: #f5f2f0; --bg-base: #262322; color: var(--fg-primary); }
 
   /* custom cursor: white + difference blend reads on both light and dark areas */
   #cursor { position: fixed; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px;
@@ -72,7 +72,7 @@
   .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fg-primary);
     transform: scaleY(0); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
   .cta svg { width: 10px; height: 10px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-  .cta:hover, .cta:focus-visible { color: var(--bg-base); border-color: var(--fg-primary); box-shadow: 0 6px 24px -8px rgba(245,70,50,.45); }
+  .cta:hover, .cta:focus-visible { color: var(--bg-base); border-color: var(--fg-primary); box-shadow: 0 6px 24px -8px rgba(224,83,60,.35); }
   .cta:hover::before, .cta:focus-visible::before { transform: scaleY(1); }
   .cta:hover svg, .cta:focus-visible svg { transform: translate(2px,-2px); }
   .cta:active { transform: scale(.97); }
@@ -89,7 +89,7 @@
   .social .name { font-size: 16px; line-height: 1; font-weight: 500; letter-spacing: -0.02em; }
   .social .sub { grid-column: 2; font-size: 13px; line-height: 1.1; letter-spacing: -0.01em; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .social .arr { grid-column: 3; grid-row: 1 / span 2; width: 10px; height: 10px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-  .social:hover, .social:focus-visible { color: var(--bg-base); border-color: var(--fg-primary); box-shadow: 0 10px 30px -12px rgba(245,70,50,.5); }
+  .social:hover, .social:focus-visible { color: var(--bg-base); border-color: var(--fg-primary); box-shadow: 0 10px 30px -12px rgba(224,83,60,.4); }
   .social:hover::before, .social:focus-visible::before { transform: scaleY(1); }
   .social:hover .ico, .social:focus-visible .ico { transform: rotate(-10deg) scale(1.08); }
   .social:hover .arr, .social:focus-visible .arr { transform: translate(2px,-2px); }
@@ -109,13 +109,23 @@
   .step:not(.is-active):hover { background-color: rgb(var(--fg-rgb) / .03); }
   .step:not(.is-active):hover h3 { color: var(--fg-primary); transform: translateX(6px); }
   .step:not(.is-active):hover p, .step:not(.is-active):hover svg { color: rgb(var(--fg-rgb) / .8); }
-  .benefit { background: rgba(255,255,255,.55); border: 1px solid rgb(var(--fg-rgb) / .07);
+  .benefit { background: rgba(245,243,241,.6); border: 1px solid rgb(var(--fg-rgb) / .07);
     transition: background-color .4s ease, transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; }
-  .benefit:hover { background-color: rgba(255,255,255,.9); transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(120,40,20,.45); }
+  .benefit:hover { background-color: rgba(248,246,244,.95); transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(30,25,22,.45); }
   .benefit svg { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
   .benefit:hover svg { transform: rotate(-12deg) scale(1.1); }
   .benefit img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .benefit:hover img { transform: scale(1.04); }
+
+  .cover { position: relative; aspect-ratio: 16/9; background-color: #d6d2ce;
+    background-image: radial-gradient(rgb(var(--fg-rgb) / .16) 1px, transparent 1.2px); background-size: 14px 14px;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .cover b { font-size: 26px; line-height: 1; letter-spacing: -0.04em; font-weight: 500; color: #262322; }
+  .cover small { margin-top: 6px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #7b7572; }
+  .cover::after { content: ''; position: absolute; right: 16px; top: 14px; width: 26px; height: 26px; background: #e0533c; opacity: .85;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .benefit:hover .cover { transform: scale(1.04); }
+  .benefit .meta { font-size: 11.5px; letter-spacing: .02em; color: #7b7572; }
 
   /* ---------- scroll reveal (replays every time an element enters the viewport) ---------- */
   .js .reveal { opacity: 0; transform: translateY(28px); filter: blur(4px);
@@ -144,11 +154,11 @@
   .brk > .c.bl { bottom: -1px; left: -1px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
   .brk > .c.br { bottom: -1px; right: -1px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
-  .prob-card { background: linear-gradient(135deg, #ffffff 0%, #fbf6f3 45%, #f4ece8 100%); }
-  .prob-vis  { background-color: #eee5e1; background-image: radial-gradient(rgb(var(--fg-rgb) / .08) 1px, transparent 1.2px), radial-gradient(ellipse at 50% 45%, #f7f0ec 0%, #ede3df 60%, #e6dbd6 100%); background-size: 14px 14px, 100% 100%; }
+  .prob-card { background: linear-gradient(135deg, #f3f1ef 0%, #ebe8e5 45%, #e2dfdc 100%); }
+  .prob-vis  { background-color: #d6d2ce; background-image: radial-gradient(rgb(var(--fg-rgb) / .08) 1px, transparent 1.2px), radial-gradient(ellipse at 50% 45%, #dfdbd8 0%, #d3cfcb 60%, #cbc6c2 100%); background-size: 14px 14px, 100% 100%; }
 
-  .ember { background: radial-gradient(ellipse 70% 45% at 50% 0%, #ffc9b3 0%, #ffd9c9 35%, rgba(255,226,214,0) 80%), linear-gradient(180deg, #ffd8c7 0%, #fde2d6 30%, #fae9e1 55%, #f8eee9 70%, #f6f1ee 85%, #f6f1ee 100%); }
-  .big-grad { background: linear-gradient(180deg, #231719 30%, #7a4a40 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ember { background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(224,83,60,.13) 0%, rgba(224,83,60,.05) 40%, rgba(224,83,60,0) 75%), linear-gradient(180deg, #d8d4d0 0%, #dcd8d5 30%, #e1dedb 60%, #e7e4e1 85%, #e7e4e1 100%); }
+  .big-grad { background: linear-gradient(180deg, #262322 30%, #6e6460 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 </style>
 </head>
 <body>
@@ -204,15 +214,15 @@
   </div>
   <h1 class="absolute left-5 right-5 head text-[38px] md:text-[52px] leading-[0.99] text-fg-primary" style="top:calc(50.9% + 9px)">a <u class="decoration-[2px] underline-offset-[6px]">Student</u> of Computer<br>Science and Tech.</h1>
   <p class="absolute left-5 bottom-[19px] text-[16px] leading-[18px] tracking-[-0.015em] text-fg-primary">Learning Web Development, iOS development,<br>Web Design and a bunch of other cool stuff,<br>but mainly AI and Machine Learning.</p>
-  <span class="absolute bottom-[19px] hidden md:block text-[16px] tracking-[-0.015em] text-fg-primary" style="left:81.5%">IEM, Kolkata</span>
+  <span class="absolute bottom-[19px] hidden md:block text-[16px] tracking-[-0.015em] text-fg-primary" style="left:81.5%">Salt Lake, Kolkata</span>
   <span class="absolute right-[21px] bottom-[26px] w-[12px] h-[6px] border-white/80" aria-hidden="true" style="border-bottom:1.5px solid"></span>
 </header>
 
 <svg width="0" height="0" class="absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="cTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#cbbab5" stop-opacity=".6"/></linearGradient>
-    <linearGradient id="cLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8c9c4" stop-opacity=".65"/><stop offset="1" stop-color="#a8948f" stop-opacity=".5"/></linearGradient>
-    <linearGradient id="cRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a7a2" stop-opacity=".55"/><stop offset="1" stop-color="#f1e8e5" stop-opacity=".65"/></linearGradient>
+    <linearGradient id="cTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#bfbab7" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="cLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdc8c5" stop-opacity=".65"/><stop offset="1" stop-color="#9a9491" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="cRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aba5a2" stop-opacity=".55"/><stop offset="1" stop-color="#ebe8e6" stop-opacity=".65"/></linearGradient>
     <!-- strokes use currentColor: white on the photo, dark on light cards -->
     <symbol id="cube" viewBox="-44 -50 88 100">
       <path d="M0,-50 L43.5,-25 L0,0 L-43.5,-25 Z" fill="url(#cTop)"/>
@@ -225,7 +235,7 @@
       <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="3 3"><path d="M0,-50 V0 M-43.5,25 L0,0 L43.5,25"/></g>
     </symbol>
     <symbol id="cubeDash" viewBox="-44 -50 88 100">
-      <path d="M0,-50 L43.5,-25 L43.5,25 L0,50 L-43.5,25 L-43.5,-25 Z" fill="rgba(245,70,50,.12)"/>
+      <path d="M0,-50 L43.5,-25 L43.5,25 L0,50 L-43.5,25 L-43.5,-25 Z" fill="rgba(224,83,60,.14)"/>
       <g fill="none" stroke="currentColor" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="4 3">
         <path d="M0,-50 L43.5,-25 L43.5,25 L0,50 L-43.5,25 L-43.5,-25 Z"/><path d="M-43.5,-25 L0,0 L43.5,-25 M0,0 V50"/>
       </g>
@@ -252,20 +262,20 @@
       <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       <div class="prob-card flex flex-col px-[31px] pt-[27px] pb-[32px]">
         <span class="num"><i></i><b>01</b></span>
-        <h3 class="head text-[30px] leading-[31px] mt-[33px] tracking-[-0.04em]">A student at<br>IEM, Kolkata</h3>
-        <div class="mt-16 md:mt-auto border-t border-fg-primary/15 pt-[27px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/85 max-w-[260px]">I am Dhruv, a student at IEM, Kolkata. An undergrad, currently studying AIML to pursue a future in CS.</div>
+        <h3 class="head text-[30px] leading-[31px] mt-[33px] tracking-[-0.04em]">B.Tech student<br>at IEM, Salt Lake</h3>
+        <div class="mt-16 md:mt-auto border-t border-fg-primary/15 pt-[27px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/85 max-w-[300px]">I am Dhruv Prasad, studying for a Bachelor of Technology in CSE (AIML) at the Institute of Engineering and Management, Salt Lake (2023 to present).</div>
       </div>
       <div class="prob-vis relative overflow-hidden min-h-[360px] text-fg-primary">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 455 455" aria-hidden="true">
-          <line x1="227" y1="40" x2="227" y2="415" stroke="rgb(35 23 25 / .15)"/>
-          <line x1="30" y1="218" x2="425" y2="218" stroke="rgb(35 23 25 / .15)"/>
-          <circle cx="227" cy="218" r="118" fill="none" stroke="rgb(35 23 25 / .25)" stroke-dasharray="3 4"/>
+          <line x1="227" y1="40" x2="227" y2="415" stroke="rgb(38 35 34 / .15)"/>
+          <line x1="30" y1="218" x2="425" y2="218" stroke="rgb(38 35 34 / .15)"/>
+          <circle cx="227" cy="218" r="118" fill="none" stroke="rgb(38 35 34 / .25)" stroke-dasharray="3 4"/>
         </svg>
-        <img src="assets/its-me.jpeg" alt="Portrait of Dhruv" class="absolute left-1/2 top-1/2 w-[210px] h-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover ring-1 ring-fg-primary/30 ring-offset-4 ring-offset-[#eee5e1]" style="margin-top:-9px">
+        <img src="assets/its-me.jpeg" alt="Portrait of Dhruv" class="absolute left-1/2 top-1/2 w-[210px] h-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover ring-1 ring-fg-primary/30 ring-offset-4 ring-offset-[#d6d2ce]" style="margin-top:-9px">
         <div class="absolute right-[25px] bottom-[37px] flex flex-col items-end gap-[8px] text-[10.5px] leading-none">
-          <span class="flex items-stretch"><i class="w-[10px] bg-fg-primary"></i><span class="border border-fg-primary px-[2px] py-[2px]">Dhruv</span></span>
-          <span class="flex items-stretch"><i class="w-[10px] bg-fg-primary"></i><span class="border border-fg-primary px-[2px] py-[2px]">IEM, Kolkata</span></span>
-          <span class="flex items-stretch"><i class="w-[10px] bg-fg-primary"></i><span class="border border-fg-primary px-[2px] py-[2px]">AIML</span></span>
+          <span class="flex items-stretch"><i class="w-[10px] bg-fg-primary"></i><span class="border border-fg-primary px-[2px] py-[2px]">Dhruv Prasad</span></span>
+          <span class="flex items-stretch"><i class="w-[10px] bg-fg-primary"></i><span class="border border-fg-primary px-[2px] py-[2px]">IEM, Salt Lake</span></span>
+          <span class="flex items-stretch"><i class="w-[10px] bg-fg-primary"></i><span class="border border-fg-primary px-[2px] py-[2px]">CSE (AIML)</span></span>
         </div>
       </div>
     </article>
@@ -275,11 +285,11 @@
       <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       <div class="prob-vis relative overflow-hidden min-h-[320px] order-2 md:order-1 text-fg-primary">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 452 455" aria-hidden="true">
-          <line x1="226" y1="62" x2="226" y2="376" stroke="rgb(35 23 25 / .15)"/>
-          <line x1="46" y1="218" x2="406" y2="218" stroke="rgb(35 23 25 / .15)"/>
+          <line x1="226" y1="62" x2="226" y2="376" stroke="rgb(38 35 34 / .15)"/>
+          <line x1="46" y1="218" x2="406" y2="218" stroke="rgb(38 35 34 / .15)"/>
           <g transform="translate(226,218) scale(.92)"><use href="#cube" width="88" height="100" x="-44" y="-50"/>
-            <text transform="matrix(.87,-.5,0,1,8,12)" font-size="14" font-style="italic" font-weight="600" fill="#231719" font-family="Inter">AI</text>
-            <text transform="matrix(.87,-.5,0,1,7,36)" font-size="10" font-style="italic" fill="#231719" font-family="Inter">ML</text></g>
+            <text transform="matrix(.87,-.5,0,1,8,12)" font-size="14" font-style="italic" font-weight="600" fill="#262322" font-family="Inter">AI</text>
+            <text transform="matrix(.87,-.5,0,1,7,36)" font-size="10" font-style="italic" fill="#262322" font-family="Inter">ML</text></g>
         </svg>
       </div>
       <div class="prob-card flex flex-col px-[31px] md:px-[52px] pt-[27px] pb-[32px] order-1 md:order-2">
@@ -302,12 +312,12 @@
       </div>
       <div class="prob-vis relative overflow-hidden min-h-[320px] text-fg-primary">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 455 435" aria-hidden="true">
-          <line x1="227" y1="60" x2="227" y2="374" stroke="rgb(35 23 25 / .15)"/>
-          <line x1="50" y1="318" x2="404" y2="118" stroke="rgb(35 23 25 / .18)"/>
-          <g transform="translate(272,190) scale(.88)"><use href="#cubeDash" width="88" height="100" x="-44" y="-50"/><text transform="matrix(.87,-.5,0,1,10,14)" font-size="13" font-style="italic" font-weight="600" fill="#231719" font-family="Inter">YOU</text></g>
+          <line x1="227" y1="60" x2="227" y2="374" stroke="rgb(38 35 34 / .15)"/>
+          <line x1="50" y1="318" x2="404" y2="118" stroke="rgb(38 35 34 / .18)"/>
+          <g transform="translate(272,190) scale(.88)"><use href="#cubeDash" width="88" height="100" x="-44" y="-50"/><text transform="matrix(.87,-.5,0,1,10,14)" font-size="13" font-style="italic" font-weight="600" fill="#262322" font-family="Inter">YOU</text></g>
           <g transform="translate(227,214) scale(.88)"><use href="#cube" width="88" height="100" x="-44" y="-50"/>
-            <text transform="matrix(.87,-.5,0,1,10,12)" font-size="14" font-style="italic" font-weight="600" fill="#231719" font-family="Inter">ME</text>
-            <text transform="matrix(.87,-.5,0,1,5,36)" font-size="9" font-style="italic" fill="#231719" font-family="Inter">Sekiro</text></g>
+            <text transform="matrix(.87,-.5,0,1,10,12)" font-size="14" font-style="italic" font-weight="600" fill="#262322" font-family="Inter">ME</text>
+            <text transform="matrix(.87,-.5,0,1,5,36)" font-size="9" font-style="italic" fill="#262322" font-family="Inter">Sekiro</text></g>
         </svg>
       </div>
     </article>
@@ -315,7 +325,7 @@
 </section>
 
 <!-- ================= SKILLS ================= -->
-<section id="skills" data-section="solutions" class="relative dots" style="background-color:#f6f1ee">
+<section id="skills" data-section="solutions" class="relative dots" style="background-color:#e7e4e1">
   <div class="absolute inset-y-0 left-1/2 -ml-[582px] hair-y hidden lg:block"></div>
   <div class="absolute inset-y-0 left-1/2 ml-[582px] hair-y hidden lg:block"></div>
   <div class="absolute left-8 right-8 top-0 hair-x"></div>
@@ -334,86 +344,79 @@
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1164 688" aria-hidden="true">
       <defs>
         <radialGradient id="glow" cx="582" cy="690" r="420" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#ff7a52" stop-opacity=".85"/><stop offset=".35" stop-color="#ff9a78" stop-opacity=".55"/><stop offset=".75" stop-color="#ffd2c2" stop-opacity=".3"/><stop offset="1" stop-color="#f6f1ee" stop-opacity="0"/>
+          <stop offset="0" stop-color="#e0533c" stop-opacity=".55"/><stop offset=".35" stop-color="#d98a78" stop-opacity=".35"/><stop offset=".75" stop-color="#cfc7c3" stop-opacity=".3"/><stop offset="1" stop-color="#e7e4e1" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="glowOuter" cx="582" cy="572" r="408" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#ffd9cb" stop-opacity=".8"/><stop offset="1" stop-color="#f6f1ee" stop-opacity="0"/>
+          <stop offset="0" stop-color="#d3cdc9" stop-opacity=".8"/><stop offset="1" stop-color="#e7e4e1" stop-opacity="0"/>
         </radialGradient>
         <marker id="ah2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="rgba(120,40,25,.75)" stroke-width="1"/></marker>
       </defs>
-      <circle cx="582" cy="572" r="408" fill="url(#glowOuter)" stroke="#f54632" stroke-opacity=".7" stroke-width="1.2"/>
-      <circle cx="582" cy="712" r="270" fill="url(#glow)" stroke="#f54632" stroke-width="1.2"/>
-      <line x1="582" y1="78" x2="582" y2="688" stroke="rgb(35 23 25 / .12)"/>
-      <line x1="0" y1="422" x2="1164" y2="422" stroke="rgb(35 23 25 / .06)"/>
-      <g stroke="rgba(120,40,25,.55)" stroke-width=".9" marker-end="url(#ah2)">
-        <line x1="582" y1="422" x2="467" y2="212"/>
-        <line x1="582" y1="422" x2="733" y2="240"/>
-        <line x1="582" y1="422" x2="387" y2="300"/>
-        <line x1="582" y1="422" x2="742" y2="330"/>
-        <line x1="582" y1="422" x2="468" y2="487"/>
-        <line x1="582" y1="422" x2="742" y2="510"/>
-        <line x1="582" y1="422" x2="636" y2="563"/>
-        <line x1="582" y1="422" x2="482" y2="603"/>
-      </g>
+      <circle cx="582" cy="572" r="408" fill="url(#glowOuter)" stroke="#e0533c" stroke-opacity=".55" stroke-width="1.2"/>
+      <circle cx="582" cy="712" r="270" fill="url(#glow)" stroke="#e0533c" stroke-opacity=".85" stroke-width="1.2"/>
+      <line x1="582" y1="78" x2="582" y2="688" stroke="rgb(38 35 34 / .12)"/>
+      <line x1="0" y1="422" x2="1164" y2="422" stroke="rgb(38 35 34 / .06)"/>
+      <!-- spokes are generated from the skills list in the script below -->
+      <g id="skill-rays" stroke="rgba(120,40,25,.5)" stroke-width=".9" marker-end="url(#ah2)"></g>
       <g transform="translate(582,422)">
-        <path d="M0,-38 L33,-19 L33,19 L0,38 L-33,19 L-33,-19 Z" fill="#f54632" fill-opacity=".9" stroke="#c22f1d" stroke-width="1.2"/>
+        <path d="M0,-38 L33,-19 L33,19 L0,38 L-33,19 L-33,-19 Z" fill="#e0533c" fill-opacity=".95" stroke="#a9382a" stroke-width="1.2"/>
         <path d="M-33,-19 L0,0 L33,-19 M0,0 V38" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
         <text transform="matrix(.87,-.5,0,1,8,24)" font-size="14" font-weight="600" fill="#fff" font-family="Inter">D</text>
       </g>
     </svg>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:440px;top:192px">C</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:738px;top:216px">Java</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:332px;top:276px">Python</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:747px;top:308px">HTML</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:412px;top:490px">CSS</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:747px;top:515px">Figma</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:634px;top:568px">Canva</span>
-    <span class="tag absolute text-[12px] leading-[11px]" style="left:430px;top:605px">MySQL</span>
+    <div id="skill-tags" class="absolute inset-0"></div>
   </div></div>
-  <div class="absolute left-8 right-8 top-[1171px] hair-x"></div>
+  <div class="absolute left-8 right-8 top-[1171px] hair-x hidden md:block"></div>
 
   <!-- education + skills rows -->
   <ol class="relative mx-auto max-w-[1164px]">
     <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0 border-b border-fg-primary/[.08]">
       <div class="border-r border-fg-primary/[.08] pl-[16px] md:pl-[32px] pt-[27px]"><span class="num"><i></i><b>01</b></span></div>
       <div class="relative pl-[20px] md:pl-[33px] pt-[30px] pr-[56px] md:pr-0">
-        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">Undergrad at IEM Kolkata</h3>
-        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[330px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">Currently studying AIML to pursue a future in CS.</p>
+        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">B.Tech in CSE (AIML)</h3>
+        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[360px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">Institute of Engineering and Management, Salt Lake. 2023 to present.</p>
       </div>
-    </li>
-    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0 border-b border-fg-primary/[.08]">
+    </li>    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0 border-b border-fg-primary/[.08]">
       <div class="border-r border-fg-primary/[.08] pl-[16px] md:pl-[32px] pt-[27px]"><span class="num"><i></i><b>02</b></span></div>
       <div class="relative pl-[20px] md:pl-[33px] pt-[30px] pr-[56px] md:pr-0">
-        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">XII, CBSE: 89.0%</h3>
-        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[330px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">XII from St. Joseph's Convent High School (CBSE): 89.0%</p>
+        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">XII (CBSE): 89.0%</h3>
+        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[360px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">St. Joseph&#39;s Convent High School, Chittaranjan. 2022.</p>
       </div>
-    </li>
-    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0 border-b border-fg-primary/[.08]">
+    </li>    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0 border-b border-fg-primary/[.08]">
       <div class="border-r border-fg-primary/[.08] pl-[16px] md:pl-[32px] pt-[27px]"><span class="num"><i></i><b>03</b></span></div>
       <div class="relative pl-[20px] md:pl-[33px] pt-[30px] pr-[56px] md:pr-0">
-        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">X, ICSE: 95.8%</h3>
-        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg>
-        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[330px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">X from St. Joseph's Convent High School (ICSE): 95.8%</p>
+        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">X (ICSE): 95.8%</h3>
+        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg>
+        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[360px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">St. Joseph&#39;s Convent High School, Chittaranjan. 2020.</p>
       </div>
-    </li>
-    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0">
+    </li>    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0 border-b border-fg-primary/[.08]">
       <div class="border-r border-fg-primary/[.08] pl-[16px] md:pl-[32px] pt-[27px]"><span class="num"><i></i><b>04</b></span></div>
       <div class="relative pl-[20px] md:pl-[33px] pt-[30px] pr-[56px] md:pr-0">
-        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">Languages &amp; Databases</h3>
-        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[330px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">The coding languages I know: C, Java, Python, HTML, CSS. I have some knowledge in regards to Databases: MySQL.</p>
+        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">Programming &amp; Web Dev</h3>
+        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[360px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">Languages: Java, C, Python. Front-end: HTML, CSS, Bootstrap, JavaScript. Back-end: NodeJS, ExpressJS, jQuery, EJS.</p>
       </div>
-    </li>
-    <li class="step is-active brk grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[236px] pb-8 md:pb-0" style="background:radial-gradient(ellipse 420px 260px at 52% 95%, #ffd6c6 0%, #fbe9e2 50%, #f6efeb 100%)">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    </li>    <li class="step grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[235px] pb-8 md:pb-0">
       <div class="border-r border-fg-primary/[.08] pl-[16px] md:pl-[32px] pt-[27px]"><span class="num"><i></i><b>05</b></span></div>
       <div class="relative pl-[20px] md:pl-[33px] pt-[30px] pr-[56px] md:pr-0">
-        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-primary">UI/UX &amp; Graphic Design</h3>
-        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
-        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[330px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/90">I also did courses on UI/UX Graphic Design using: Figma &amp; Canva</p>
-        <a href="#projects" class="cta mt-5 md:mt-0 md:absolute md:right-[22px] md:top-[170px]">See my projects <svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M1 8 L8 1 M3 1 H8 V6"/></svg></a>
+        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-dim">Tools, Data &amp; Design</h3>
+        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+        <p class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[154px] max-w-[360px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-dim">Version control with Git and GitHub, databases with SQL, REST APIs, and UI/UX design in Figma.</p>
+      </div>
+    </li>    <li class="step is-active on-photo brk grid grid-cols-[64px_1fr] md:grid-cols-[290px_1fr] h-auto md:h-[256px] pb-8 md:pb-0" style="background:radial-gradient(ellipse 460px 260px at 52% 100%, #4a3a35 0%, #332d2b 50%, #2a2624 100%)">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div class="border-r border-fg-primary/[.08] pl-[16px] md:pl-[32px] pt-[27px]"><span class="num"><i></i><b>06</b></span></div>
+      <div class="relative pl-[20px] md:pl-[33px] pt-[30px] pr-[56px] md:pr-0">
+        <h3 class="text-[24px] tracking-[-0.03em] font-medium text-fg-primary">Certifications</h3>
+        <svg class="absolute right-[26px] top-[36px] w-[20px] h-[20px] text-fg-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 12.5 2 2 4-4"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5"/></svg>
+        <ul class="mt-6 md:mt-0 md:absolute md:left-[33px] md:top-[134px] max-w-[420px] text-[14.5px] leading-[19px] tracking-[-0.02em] text-fg-primary/90 list-none">
+          <li>Full Stack Web-Dev Bootcamp</li>
+          <li>Machine Learning for iOS</li>
+          <li>UX Research: Journey Mapping</li>
+          <li>Multimodal Prompting with Google&#39;s Project Gemini</li>
+        </ul>
+        <a href="#projects" class="cta mt-5 md:mt-0 md:absolute md:right-[22px] md:top-[190px]">See my projects <svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M1 8 L8 1 M3 1 H8 V6"/></svg></a>
       </div>
     </li>
   </ol>
@@ -422,40 +425,75 @@
 
 <!-- ================= PROJECTS + CONTACT ================= -->
 <section id="projects" data-section="benefits" class="relative ember overflow-hidden">
-  <div class="absolute top-0 left-1/2 -ml-[582px] hair-y hidden lg:block" style="height:1660px"></div>
-  <div class="absolute top-0 left-1/2 ml-[582px] hair-y hidden lg:block" style="height:1660px"></div>
+  <div class="absolute top-0 left-1/2 -ml-[582px] hair-y hidden lg:block" style="bottom:0"></div>
+  <div class="absolute top-0 left-1/2 ml-[582px] hair-y hidden lg:block" style="bottom:0"></div>
   <div class="absolute left-8 right-8 top-[160px] hair-x"></div>
   <div class="absolute left-8 right-8 top-[490px] hair-x"></div>
-  <div class="absolute left-8 right-8 top-[912px] hair-x hidden lg:block"></div>
 
   <div class="h-[160px]"></div>
   <div class="relative mx-auto max-w-[1164px] brk h-[330px]">
     <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
     <h2 class="head absolute left-[20px] top-[22px] text-[46px] leading-[44px]">Things I've<br>actually <span class="text-fg-accent">built</span></h2>
-    <p class="absolute left-[20px] bottom-[17px] text-[14.5px] leading-[16px] tracking-[-0.02em] max-w-[260px]">Projects from learning Web Development and Web Design.</p>
-    <a href="https://github.com/wrex-0-o" target="_blank" rel="noopener" class="cta absolute right-[20px] bottom-[12px]">GitHub <svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M1 8 L8 1 M3 1 H8 V6"/></svg></a>
+    <p class="absolute left-[20px] bottom-[17px] text-[14.5px] leading-[16px] tracking-[-0.02em] max-w-[260px]">Full-stack web apps, front-end experiments, a Figma design project and some Python games.</p>
+    <a href="https://github.com/Wrex-0-o?tab=repositories" target="_blank" rel="noopener" class="cta absolute right-[20px] bottom-[12px]">GitHub <svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M1 8 L8 1 M3 1 H8 V6"/></svg></a>
   </div>
 
-  <div class="relative mx-auto max-w-[1164px] px-[20px] md:px-[32px] pt-[33px] grid grid-cols-1 md:grid-cols-3 gap-[24px] h-auto lg:h-[422px]">
-    <a href="https://wrex-0-o.github.io/Web-Design-Project/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[357px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
-      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Web-Design<br>Project</h3>
-      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-web-design.png" alt="Screenshot of the Web-Design Project page" class="block w-full aspect-[16/9] object-cover object-left-top"></div>
-      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[300px]">A simple project designing a web page using Bootstrap.</p>
-    </a>
-    <a href="https://wrex-0-o.github.io/Mondrian-Project/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[357px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
-      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Mondrian-<br>Project</h3>
-      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-mondrian.png" alt="Screenshot of the Mondrian-Project art piece" class="block w-full aspect-[16/9] object-cover object-center"></div>
-      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[300px]">An art piece made using Flexbox and Grid to scale up and down when on different devices.</p>
-    </a>
-    <a href="https://wrex-0-o.github.io/TinDog/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[357px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+  <div class="relative mx-auto max-w-[1164px] px-[20px] md:px-[32px] pt-[33px] grid grid-cols-1 md:grid-cols-3 gap-[24px]">
+    <a href="https://screen-vault.onrender.com/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Screen-Vault</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">Jul – Aug 2026 · Node.js, Express, EJS, API</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-screen-vault.jpg" alt="Screenshot of the Screen-Vault home page" class="block w-full aspect-[16/9] object-cover object-center"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">Search films by title or IMDb ID and see ratings, genres and release details, powered by a movie API.</p>
+    </a>    <a href="https://blog-poster-rros.onrender.com/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Blog-Poster</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">Jun – Jul 2026 · Node.js, Express, EJS</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-blog-poster.jpg" alt="Screenshot of the Blog-Poster home page" class="block w-full aspect-[16/9] object-cover object-center"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">A blogging app with server-rendered EJS pages for writing and publishing posts.</p>
+    </a>    <a href="https://wrex-0-o.github.io/Drum-Kit/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Drum Kit</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">Jun 2026 · HTML, CSS, JavaScript</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-drum-kit.jpg" alt="Screenshot of the Drum Kit page" class="block w-full aspect-[16/9] object-cover object-center"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">A drum kit you play with your keyboard or by clicking the drums.</p>
+    </a>    <a href="https://wrex-0-o.github.io/Simon-Game/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Simon Game</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">Jun 2026 · HTML, CSS, JavaScript, jQuery</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-simon-game.jpg" alt="Screenshot of the Simon Game page" class="block w-full aspect-[16/9] object-cover object-bottom"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">The classic memory game: repeat the growing colour sequence for as long as you can.</p>
+    </a>    <div class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">DAD Coffee Beans</h3>
+      
+      <p class="meta mt-[8px]">May 2025 – ongoing · Figma</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><div class="cover" role="img" aria-label="DAD Coffee Beans cover"><b>DAD Coffee Beans</b><small>UI/UX · Figma</small></div></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">A UI/UX design project for a coffee-bean brand, designed in Figma.</p>
+    </div>    <a href="https://github.com/Wrex-0-o?tab=repositories" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Python mini-games</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">Aug – Oct 2026 · Python</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><div class="cover" role="img" aria-label="Python games cover"><b>Python games</b><small>Pong · Snake · Black-Jack</small></div></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">Pong, Snake, Black-Jack, Hangman, a quiz and more, written while learning Python and OOP.</p>
+    </a>    <a href="https://wrex-0-o.github.io/TinDog/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
       <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">TinDog</h3>
-      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      <div class="mt-[35px] overflow-hidden border border-fg-primary/10"><img src="assets/project-tindog.png" alt="Screenshot of the TinDog web-page" class="block w-full aspect-[16/9] object-cover object-top"></div>
-      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[300px]">A web page for dogs and their partners: a Tinder for dogs.</p>
-    </a>
-  </div>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">May 2026 · HTML, Bootstrap</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-tindog.png" alt="Screenshot of the TinDog web-page" class="block w-full aspect-[16/9] object-cover object-top"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">A web page for dogs and their partners: a Tinder for dogs.</p>
+    </a>    <a href="https://wrex-0-o.github.io/Mondrian-Project/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Mondrian-Project</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">May 2026 · HTML, CSS Flexbox &amp; Grid</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-mondrian.png" alt="Screenshot of the Mondrian-Project art piece" class="block w-full aspect-[16/9] object-cover object-center"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">An art piece made using Flexbox and Grid to scale up and down when on different devices.</p>
+    </a>    <a href="https://wrex-0-o.github.io/Web-Design-Project/" target="_blank" rel="noopener" class="benefit relative flex flex-col h-[372px] px-[16px] pt-[17px] pb-[16px] overflow-hidden">
+      <h3 class="text-[16px] leading-[17px] font-medium tracking-[-0.02em] pr-10">Web-Design Project</h3>
+      <svg class="absolute right-[16px] top-[17px] w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <p class="meta mt-[8px]">May 2026 · HTML, Bootstrap</p>
+      <div class="mt-[18px] overflow-hidden border border-fg-primary/10"><img src="assets/project-web-design.png" alt="Screenshot of the Web-Design Project page" class="block w-full aspect-[16/9] object-cover object-left-top"></div>
+      <p class="mt-auto text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/80 max-w-[320px]">A simple project designing a web page using Bootstrap.</p>
+    </a>  </div>
 
   <!-- contact -->
   <div id="contact" class="text-center pt-[180px] pb-[96px] px-5">
@@ -475,8 +513,8 @@
 </main>
 
 <!-- ================= FOOTER: socials bar ================= -->
-<footer data-section="footer" class="on-photo relative overflow-hidden" style="background:#231719">
-  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 120% at 50% 0%, rgba(245,70,50,.22) 0%, rgba(245,70,50,0) 70%)"></div>
+<footer data-section="footer" class="on-photo relative overflow-hidden" style="background:#262322">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 120% at 50% 0%, rgba(224,83,60,.16) 0%, rgba(224,83,60,0) 70%)"></div>
   <div class="relative mx-auto max-w-[1164px] px-5 lg:px-0 pt-[56px] pb-[28px]">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
       <div>
@@ -484,13 +522,13 @@
           <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 2 L28 15 L15 28 L2 15 Z"/><path d="M11 9.5 h3.5 a5.5 5.5 0 0 1 0 11 H11 Z"/></svg>
           <span class="text-[17px] leading-none font-medium">Dhruv</span>
         </a>
-        <p class="mt-[14px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/65 max-w-[300px]">A Student of Computer Science and Tech at IEM, Kolkata.</p>
+        <p class="mt-[14px] text-[14.5px] leading-[16px] tracking-[-0.02em] text-fg-primary/65 max-w-[300px]">B.Tech CSE (AIML) student at the Institute of Engineering and Management, Salt Lake, Kolkata.</p>
       </div>
       <a href="#" class="cta self-start md:self-auto">Back to top <svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M4.5 8 V1 M1.5 4 L4.5 1 L7.5 4"/></svg></a>
     </div>
 
     <nav aria-label="Social links" class="mt-[40px]">
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+      <ul class="grid grid-cols-1 sm:grid-cols-3 gap-[12px]">
         <li><a class="social" href="https://www.linkedin.com/in/dhruv-prasad-77717a291/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.7 1-2.6 2.3-2.6S16 11.2 16 13v3"/></svg>
           <span class="name">LinkedIn</span><span class="sub">dhruv-prasad</span>
@@ -502,10 +540,6 @@
         <li><a class="social" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dhruvcrj2003@gmail.com" target="_blank" rel="noopener" aria-label="E-mail dhruvcrj2003@gmail.com (opens Gmail in a new tab)">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span class="name">E-mail</span><span class="sub">dhruvcrj2003@gmail.com</span>
-          <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8 L8 1 M3 1 H8 V6"/></svg></a></li>
-        <li><a class="social" href="https://discord.com/channels/@me" target="_blank" rel="noopener" aria-label="Discord (opens in a new tab)">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5c-1.6.3-3 .9-4 1.6C2.6 11 2.3 13.9 2.5 16.6c1.4 1.1 2.9 1.8 4.5 2.2l1-1.7M16 6.5c1.6.3 3 .9 4 1.6 1.4 2.9 1.7 5.8 1.5 8.5-1.4 1.1-2.9 1.8-4.5 2.2l-1-1.7M7.5 16.3c2.9 1.2 6.1 1.2 9 0M8.5 7.6c2.3-.6 4.7-.6 7 0"/><circle cx="9" cy="12.5" r="1.2"/><circle cx="15" cy="12.5" r="1.2"/></svg>
-          <span class="name">Discord</span><span class="sub">Open Discord</span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8 L8 1 M3 1 H8 V6"/></svg></a></li>
       </ul>
     </nav>
@@ -533,6 +567,27 @@
     const d = document.getElementById('diagram');
     const fit = () => d.style.setProperty('--s', Math.min(1, d.parentElement.clientWidth / 1164));
     fit(); addEventListener('resize', fit);
+  })();
+
+  // skills diagram: spokes + labels generated around the hub
+  (function () {
+    const skills = ['Java','C','Python','HTML & CSS','JavaScript','Bootstrap','Node.js & Express.js','jQuery & EJS','SQL','Git & GitHub','Figma','REST API'];
+    const cx = 582, cy = 422, rx = 300, ry = 200, NS = 'http://www.w3.org/2000/svg';
+    const rays = document.getElementById('skill-rays'), tags = document.getElementById('skill-tags');
+    skills.forEach((s, i) => {
+      const a = (-90 + i * 360 / skills.length) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', cx + c * 46); l.setAttribute('y1', cy + sn * 46);
+      l.setAttribute('x2', cx + c * rx * .82); l.setAttribute('y2', cy + sn * ry * .82);
+      rays.appendChild(l);
+      const w = document.createElement('div');
+      w.className = 'absolute';
+      w.style.cssText = `left:${cx + c * rx}px;top:${cy + sn * ry}px;transform:translate(-50%,-50%)`;
+      const t = document.createElement('span');
+      t.className = 'tag text-[12px] leading-[11px] whitespace-nowrap';
+      t.textContent = s;
+      w.appendChild(t); tags.appendChild(w);
+    });
   })();
 
   // reveal elements every time they scroll into view
