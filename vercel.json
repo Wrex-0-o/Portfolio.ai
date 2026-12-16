@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "installCommand": "echo \"Static site: no install needed\"",
+  "buildCommand": ""
+}
